@@ -1,0 +1,138 @@
+.profile-page { padding-top: 10px; }
+
+.profile-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  display: flex;
+  gap: 24px;
+  margin-bottom: 24px;
+  align-items: flex-start;
+}
+
+.profile-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.profile-info { flex: 1; }
+.profile-info h1 { font-size: 22px; margin-bottom: 4px; color: var(--text); }
+.profile-bio { font-size: 14px; color: var(--text-light); margin-bottom: 16px; }
+
+.profile-stats {
+  display: flex;
+  gap: 24px;
+}
+.profile-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 16px;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.profile-stat-value { font-size: 18px; font-weight: 700; color: var(--primary); }
+.profile-stat-label { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+.profile-level-card {
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-width: 220px;
+}
+.level-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.level-icon { font-size: 24px; }
+.level-name { font-size: 16px; font-weight: 600; color: var(--primary); }
+.level-progress .progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+.level-tip { font-size: 11px; color: var(--text-light); margin-top: 6px; }
+
+/* Tabs in profile */
+.profile-page .tabs {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  border-bottom: 2px solid var(--border);
+  padding: 0 16px;
+}
+
+.profile-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 24px;
+}
+
+/* Learning Records */
+.learning-list { display: flex; flex-direction: column; gap: 12px; }
+.learning-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--bg-white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: border-color 0.2s;
+}
+.learning-item:hover {
+  border-color: var(--primary);
+}
+.learning-item h4 { font-size: 14px; margin-bottom: 3px; color: var(--text); font-weight: 500; }
+.learning-item p { font-size: 12px; color: var(--text-light); }
+
+/* Point Records */
+.point-list { display: flex; flex-direction: column; gap: 0; }
+.point-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s;
+}
+.point-item:last-child {
+  border-bottom: none;
+}
+.point-item:hover {
+  background: var(--bg-hover);
+}
+.point-desc { font-size: 14px; color: var(--text); }
+.point-value { 
+  font-weight: 700; 
+  font-size: 15px;
+  min-width: 60px;
+  text-align: right;
+}
+.point-value.positive { color: var(--success); }
+.point-value.negative { color: var(--danger); }
+
+@media (max-width: 768px) {
+  .profile-header { flex-direction: column; align-items: center; text-align: center; }
+  .profile-stats { justify-content: center; }
+  .profile-level-card { min-width: unset; width: 100%; }
+}

@@ -1,0 +1,51 @@
+.course-list-page {
+  padding-top: 10px;
+}
+.page-title {
+  font-size: 24px;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+
+.filter-bar {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 16px 20px;
+  border-radius: var(--radius-lg);
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filter-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  min-width: 50px;
+}
+.filter-tag {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  background: var(--bg-hover);
+  color: var(--text-light);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.filter-tag:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+.filter-tag.active {
+  background: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  font-weight: 600;
+}

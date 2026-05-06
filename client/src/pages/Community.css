@@ -1,0 +1,189 @@
+.community-page { padding-top: 10px; }
+
+/* Hero */
+.community-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  padding: 24px 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+.community-hero-text h1 {
+  font-size: 26px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.community-hero-text p {
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* Category Pills */
+.community-categories {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.category-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 50px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-light);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.category-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--bg-hover);
+}
+.category-pill.active {
+  background: var(--primary);
+  color: #000;
+  border-color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+.category-pill-icon { font-size: 14px; }
+
+/* Sort Bar */
+.community-content {}
+.community-sort-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  padding: 10px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+.sort-tabs { display: flex; gap: 4px; }
+.sort-tab {
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-light);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sort-tab:hover { color: var(--primary); background: var(--bg-hover); }
+.sort-tab.active { background: var(--primary-glow); color: var(--primary); font-weight: 600; }
+.community-total { font-size: 12px; color: var(--text-lighter); }
+
+/* Post Cards */
+.post-list-community {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.post-card-v2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: all 0.2s;
+  gap: 24px;
+}
+.post-card-v2:hover {
+  border-color: var(--primary);
+  box-shadow: 0 0 16px var(--primary-glow);
+  transform: translateX(4px);
+}
+
+.post-card-v2-left { flex: 1; min-width: 0; }
+.post-card-v2-badges {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.pin-badge, .featured-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.pin-badge { background: rgba(255,85,85,0.15); color: var(--danger); }
+.featured-badge { background: rgba(255,221,87,0.15); color: var(--warning); }
+
+.post-card-v2-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.post-card-v2:hover .post-card-v2-title { color: var(--primary); }
+
+.post-card-v2-meta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.post-card-v2-author {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.post-card-v2-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--secondary), var(--primary));
+  color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 600;
+}
+.post-card-v2-nickname { font-size: 13px; color: var(--text-light); }
+.post-card-v2-category { font-size: 12px; color: var(--text-lighter); }
+
+.post-card-v2-stats {
+  display: flex;
+  gap: 20px;
+  flex-shrink: 0;
+}
+.post-stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+.post-stat-value { font-size: 16px; font-weight: 700; color: var(--text); }
+.post-stat-label { font-size: 11px; color: var(--text-lighter); margin-top: 2px; }
+
+/* Empty */
+.community-empty {
+  text-align: center;
+  padding: 60px 20px;
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+.community-empty .empty-icon { font-size: 48px; margin-bottom: 12px; }
+.community-empty p { color: var(--text-lighter); margin-bottom: 16px; }
+
+@media (max-width: 768px) {
+  .community-hero { flex-direction: column; gap: 12px; text-align: center; }
+  .community-categories { justify-content: center; }
+  .post-card-v2 { flex-direction: column; align-items: flex-start; }
+  .post-card-v2-stats { flex-direction: row; width: 100%; justify-content: flex-start; gap: 24px; padding-top: 12px; border-top: 1px solid var(--border); }
+}

@@ -1,0 +1,102 @@
+.course-detail-page { padding-top: 10px; }
+
+.course-detail-header {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+.course-detail-meta {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.course-detail-info h1 {
+  font-size: 26px;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.course-detail-desc {
+  color: var(--text-light);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+.course-detail-stats {
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+.course-progress {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+  color: var(--text-light);
+}
+
+.course-chapters {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+.course-chapters h2 {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.chapter-item {
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.chapter-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-hover);
+  font-weight: 500;
+  color: var(--text);
+}
+.chapter-index {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 600;
+}
+.chapter-title { flex: 1; }
+.chapter-count { font-size: 12px; color: var(--text-lighter); }
+
+.lesson-list {
+  display: flex;
+  flex-direction: column;
+}
+.lesson-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  font-size: 14px;
+  transition: background 0.2s;
+}
+.lesson-item:hover {
+  background: var(--bg-hover);
+}
+.lesson-item.completed {
+  opacity: 0.7;
+}
+.lesson-index { font-size: 12px; color: var(--text-lighter); min-width: 28px; }
+.lesson-icon { font-size: 14px; }
+.lesson-title { flex: 1; color: var(--text); }
+.lesson-done { font-size: 12px; color: var(--success); }
