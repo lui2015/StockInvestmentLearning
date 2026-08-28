@@ -5,9 +5,49 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>股票学堂</title>
+    <style>
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: #080810;
+        color: #f0f0f5;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+      }
+      #boot-status {
+        padding: 64px 24px;
+        text-align: center;
+        font-size: 18px;
+        color: #00f0ff;
+      }
+      #boot-error {
+        display: none;
+        padding: 24px;
+        margin: 24px auto;
+        max-width: 720px;
+        white-space: pre-wrap;
+        color: #ff5555;
+        background: #13132a;
+        border: 1px solid #ff5555;
+        border-radius: 8px;
+        font-size: 13px;
+        line-height: 1.5;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-status">正在加载股票学堂…</div>
+    </div>
+    <pre id="boot-error"></pre>
+    <script>
+      window.addEventListener('error', function (event) {
+        var el = document.getElementById('boot-error');
+        var root = document.getElementById('root');
+        if (!el || (root && root.dataset.booted === '1')) return;
+        el.style.display = 'block';
+        el.textContent = '页面加载失败: ' + (event.message || event.error || '未知错误');
+      });
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

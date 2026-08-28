@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, Link } from 'react-router-dom';
 import api from '../utils/api';
 import { useAuthStore } from '../store/auth';
 import './LessonView.css';
@@ -12,12 +12,8 @@ export default function LessonView() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (!isAuthenticated) {
-      navigate('/login');
-      return;
-    }
     api.get(`/courses/lessons/${id}`).then(res => setLesson(res.data)).catch(console.error);
-  }, [id, isAuthenticated]);
+  }, [id]);
 
   const handleComplete = async () => {
     try {
@@ -57,14 +53,18 @@ export default function LessonView() {
           <div className="lesson-content" dangerouslySetInnerHTML={{ __html: lesson.content }} />
 
           <div className="lesson-actions">
-            {!completed ? (
-              <button className="btn btn-primary btn-lg" onClick={handleComplete}>
-                ✓ 标记为已完成
-              </button>
+            {isAuthenticated ? (
+              !completed ? (
+                <button className="btn btn-primary btn-lg" onClick={handleComplete}>
+                  ✓ 标记为已完成
+                </button>
+              ) : (
+                <div className="lesson-completed">
+                  <span>✅ 已完成此课时</span>
+                </div>
+              )
             ) : (
-              <div className="lesson-completed">
-                <span>✅ 已完成此课时</span>
-              </div>
+              <Link to="/login" className="btn btn-outline">登录后可记录学习进度</Link>
             )}
           </div>
         </div>

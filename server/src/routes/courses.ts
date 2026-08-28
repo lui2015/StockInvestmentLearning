@@ -8,7 +8,13 @@ const router = Router();
 // 获取课程分类列表
 router.get('/categories', (req: AuthRequest, res: Response) => {
   try {
-    const categories = db.prepare('SELECT * FROM categories ORDER BY sort_order ASC').all();
+    const categories = db.prepare(`
+      SELECT cat.*, COUNT(c.id) as course_count
+      FROM categories cat
+      LEFT JOIN courses c ON c.category_id = cat.id AND c.status = 'published'
+      GROUP BY cat.id
+      ORDER BY cat.sort_order ASC
+    `).all();
     res.json(categories);
   } catch (error: any) {
     res.status(500).json({ error: error.message });

@@ -35,12 +35,14 @@ users.forEach(u => {
 
 // 创建课程分类
 const categories = [
-  { name: '股票基础', difficulty: 'beginner', description: '股票投资入门必修课', icon: '📚' },
-  { name: '看盘入门', difficulty: 'beginner', description: '学会看懂K线图和盘口', icon: '📊' },
-  { name: '技术分析', difficulty: 'intermediate', description: '掌握常用技术分析指标', icon: '📈' },
-  { name: '基本面分析', difficulty: 'intermediate', description: '学会分析公司财务与价值', icon: '🔍' },
-  { name: '投资策略', difficulty: 'advanced', description: '构建自己的投资交易体系', icon: '🎯' },
-  { name: '风险管理', difficulty: 'advanced', description: '保护本金的核心技能', icon: '🛡️' },
+  { name: '概念学堂', difficulty: 'beginner', description: '市场、术语与投资底层逻辑', icon: '💡' },
+  { name: '看盘学堂', difficulty: 'beginner', description: 'K线、盘口与行情解读', icon: '📊' },
+  { name: '技术学堂', difficulty: 'intermediate', description: '指标、形态与趋势分析', icon: '📈' },
+  { name: '价值学堂', difficulty: 'intermediate', description: '财报、估值与基本面研究', icon: '🔍' },
+  { name: '策略学堂', difficulty: 'advanced', description: '交易体系与投资策略', icon: '🎯' },
+  { name: '风控学堂', difficulty: 'advanced', description: '仓位、止损与本金保护', icon: '🛡️' },
+  { name: '复盘学堂', difficulty: 'intermediate', description: '交易日志与经验沉淀', icon: '📝' },
+  { name: '心理学堂', difficulty: 'intermediate', description: '投资心态与行为偏差', icon: '🧠' },
 ];
 
 const categoryIds: string[] = [];
@@ -130,18 +132,18 @@ coursesData.forEach((courseData, courseIndex) => {
 
 // 创建示例帖子
 const postsData = [
-  { title: '新手入市一个月，分享我的心得体会', category: 'experience', content: '<p>大家好，我是刚入市一个月的新手。分享一下这个月的学习和交易心得。</p><h3>学到的教训</h3><ol><li>不要追涨杀跌</li><li>一定要设置止损</li><li>不要全仓操作</li><li>多学习少操作</li></ol><p>希望对同为新手的朋友有帮助！</p>' },
-  { title: '如何正确理解市盈率？', category: 'question', content: '<p>最近在学习估值方法，对市盈率有些疑惑：</p><ul><li>不同行业的市盈率标准差异很大，该怎么比较？</li><li>动态市盈率和静态市盈率用哪个更好？</li><li>亏损的公司没有市盈率，怎么估值？</li></ul><p>希望有经验的前辈指点一下，谢谢！</p>' },
-  { title: '我的2024年投资复盘', category: 'record', content: '<p>2024年即将结束，做个投资复盘。</p><h3>整体收益</h3><p>今年整体收益约15%，跑赢大盘。</p><h3>成功操作</h3><ul><li>年初布局新能源板块，获利约20%</li><li>坚持价值投资策略，持有优质白马股</li></ul><h3>失误之处</h3><ul><li>追高了几只热门题材股，亏损约5%</li><li>卖出过早，错失了更大涨幅</li></ul><h3>明年计划</h3><p>继续坚持价值投资，降低交易频率，提高每笔交易的质量。</p>' },
-  { title: '技术分析到底有没有用？我的思考', category: 'insight', content: '<p>关于技术分析有效性的争论一直存在。作为一个使用技术分析3年的投资者，分享我的看法：</p><h3>技术分析的优势</h3><ul><li>提供明确的买卖信号</li><li>帮助识别趋势方向</li><li>设定止损和止盈位</li></ul><h3>技术分析的局限</h3><ul><li>无法预测黑天鹅事件</li><li>在震荡市中频繁出错</li><li>历史不会简单重复</li></ul><h3>我的结论</h3><p>技术分析是工具，不是圣杯。应该结合基本面分析使用，并严格控制风险。</p>' },
+  { title: '新手入市一个月，分享我的心得体会', category: 'experience', academy_index: 0, content: '<p>大家好，我是刚入市一个月的新手。分享一下这个月的学习和交易心得。</p><h3>学到的教训</h3><ol><li>不要追涨杀跌</li><li>一定要设置止损</li><li>不要全仓操作</li><li>多学习少操作</li></ol><p>希望对同为新手的朋友有帮助！</p>' },
+  { title: '如何正确理解市盈率？', category: 'question', academy_index: 3, content: '<p>最近在学习估值方法，对市盈率有些疑惑：</p><ul><li>不同行业的市盈率标准差异很大，该怎么比较？</li><li>动态市盈率和静态市盈率用哪个更好？</li><li>亏损的公司没有市盈率，怎么估值？</li></ul><p>希望有经验的前辈指点一下，谢谢！</p>' },
+  { title: '我的2024年投资复盘', category: 'record', academy_index: 6, content: '<p>2024年即将结束，做个投资复盘。</p><h3>整体收益</h3><p>今年整体收益约15%，跑赢大盘。</p><h3>成功操作</h3><ul><li>年初布局新能源板块，获利约20%</li><li>坚持价值投资策略，持有优质白马股</li></ul><h3>失误之处</h3><ul><li>追高了几只热门题材股，亏损约5%</li><li>卖出过早，错失了更大涨幅</li></ul><h3>明年计划</h3><p>继续坚持价值投资，降低交易频率，提高每笔交易的质量。</p>' },
+  { title: '技术分析到底有没有用？我的思考', category: 'insight', academy_index: 2, content: '<p>关于技术分析有效性的争论一直存在。作为一个使用技术分析3年的投资者，分享我的看法：</p><h3>技术分析的优势</h3><ul><li>提供明确的买卖信号</li><li>帮助识别趋势方向</li><li>设定止损和止盈位</li></ul><h3>技术分析的局限</h3><ul><li>无法预测黑天鹅事件</li><li>在震荡市中频繁出错</li><li>历史不会简单重复</li></ul><h3>我的结论</h3><p>技术分析是工具，不是圣杯。应该结合基本面分析使用，并严格控制风险。</p>' },
 ];
 
 postsData.forEach((postData, index) => {
   const userId = userIds[index % userIds.length];
   db.prepare(`
-    INSERT INTO posts (id, user_id, title, content, category, status, view_count, like_count, comment_count)
-    VALUES (?, ?, ?, ?, ?, 'published', ?, ?, ?)
-  `).run(uuidv4(), userId, postData.title, postData.content, postData.category, Math.floor(Math.random() * 200) + 20, Math.floor(Math.random() * 30), Math.floor(Math.random() * 10));
+    INSERT INTO posts (id, user_id, title, content, category, category_id, status, view_count, like_count, comment_count)
+    VALUES (?, ?, ?, ?, ?, ?, 'published', ?, ?, ?)
+  `).run(uuidv4(), userId, postData.title, postData.content, postData.category, categoryIds[postData.academy_index], Math.floor(Math.random() * 200) + 20, Math.floor(Math.random() * 30), Math.floor(Math.random() * 10));
 });
 
 console.log('✅ 示例数据初始化完成！');

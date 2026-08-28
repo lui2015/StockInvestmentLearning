@@ -124,6 +124,7 @@ export function initDatabase() {
       id TEXT PRIMARY KEY,
       user_id TEXT NOT NULL,
       category TEXT DEFAULT 'experience' CHECK(category IN ('experience', 'record', 'question', 'insight', 'discussion')),
+      category_id TEXT,
       title TEXT NOT NULL,
       content TEXT NOT NULL,
       status TEXT DEFAULT 'published' CHECK(status IN ('pending', 'published', 'rejected', 'deleted')),
@@ -276,6 +277,15 @@ export function initDatabase() {
       ('b2', '加入社区，与万千股民交流', '分享投资心得，碰撞智慧火花，一起成长进步', '/community', '加入社区', 'linear-gradient(135deg, #000428 0%, #004e92 100%)', 1, 1),
       ('b3', '成长体系，记录你的投资进阶之路', '学习积分·等级徽章·排行榜，激励持续成长', '/leaderboard', '查看排行', 'linear-gradient(135deg, #1a002e 0%, #6a0572 50%, #0f0c29 100%)', 2, 1);
   `);
+
+  try {
+    const cols: any[] = db.prepare('PRAGMA table_info(posts)').all();
+    if (!cols.some((col) => col.name === 'category_id')) {
+      db.exec('ALTER TABLE posts ADD COLUMN category_id TEXT');
+    }
+  } catch (error) {
+    console.error('Migrate posts.category_id failed:', error);
+  }
 }
 
 export default db;

@@ -68,7 +68,7 @@ export default function CourseDetail() {
                 const isCompleted = progress?.completed_lesson_ids?.includes(lesson.id);
                 return (
                   <Link
-                    to={isAuthenticated ? `/lessons/${lesson.id}` : '/login'}
+                    to={`/lessons/${lesson.id}`}
                     key={lesson.id}
                     className={`lesson-item ${isCompleted ? 'completed' : ''}`}
                   >

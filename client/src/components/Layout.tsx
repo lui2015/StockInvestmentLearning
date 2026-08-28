@@ -24,15 +24,13 @@ export default function Layout() {
             <span className="logo-text">股票学堂</span>
           </Link>
           <nav className="nav">
-            <Link to="/courses" className="nav-link">课程中心</Link>
-            <Link to="/community" className="nav-link">交流社区</Link>
-            <Link to="/leaderboard" className="nav-link">排行榜</Link>
+            <Link to="/courses" className="nav-link">学习中心</Link>
           </nav>
           <div className="header-actions">
             {/* Theme Switcher */}
             <div className="theme-switcher">
               <button className="btn btn-ghost btn-sm theme-btn" onClick={() => setShowThemePicker(!showThemePicker)}>
-                {themes[theme].preview} 主题
+                {themes[theme]?.preview || '🌆'} 主题
               </button>
               {showThemePicker && (
                 <div className="theme-dropdown">
@@ -57,7 +55,7 @@ export default function Layout() {
                   <Link to="/admin" className="btn btn-sm btn-outline">管理后台</Link>
                 )}
                 <Link to="/profile" className="user-info">
-                  <span className="user-avatar">{user.avatar || user.nickname[0]}</span>
+                  <span className="user-avatar">{user.avatar || user.nickname?.[0] || '用'}</span>
                   <span className="user-name">{user.nickname}</span>
                 </Link>
                 <button className="btn btn-ghost btn-sm" onClick={handleLogout}>退出</button>

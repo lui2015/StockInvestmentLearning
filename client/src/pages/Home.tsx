@@ -3,109 +3,96 @@ import { Link } from 'react-router-dom';
 import api from '../utils/api';
 import './Home.css';
 
+const difficultyMap: Record<string, string> = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
+
+function articleExcerpt(html: string) {
+  return (html || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+}
+const coverGradients = [
+  'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
+  'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
+  'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
+  'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
+  'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
+  'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
+];
+
 export default function Home() {
-  const [banners, setBanners] = useState<any[]>([]);
-  const [currentBanner, setCurrentBanner] = useState(0);
+  const [categories, setCategories] = useState<any[]>([]);
+  const [articles, setArticles] = useState<any[]>([]);
   const [courses, setCourses] = useState<any[]>([]);
-  const [posts, setPosts] = useState<any[]>([]);
-  const [leaderboard, setLeaderboard] = useState<any[]>([]);
 
   useEffect(() => {
     Promise.all([
-      api.get('/auth/banners'),
+      api.get('/courses/categories'),
+      api.get('/posts', { params: { limit: 4, sort: 'hot' } }),
       api.get('/courses', { params: { limit: 6 } }),
-      api.get('/posts', { params: { limit: 5, sort: 'hot' } }),
-      api.get('/users/leaderboard', { params: { type: 'total' } }),
-    ]).then(([bannersRes, coursesRes, postsRes, leaderRes]) => {
-      setBanners(bannersRes.data || []);
-      setCourses(coursesRes.data.courses || []);
-      setPosts(postsRes.data.posts || []);
-      setLeaderboard((leaderRes.data || []).slice(0, 5));
+    ]).then(([categoriesRes, articlesRes, coursesRes]) => {
+      setCategories(Array.isArray(categoriesRes.data) ? categoriesRes.data : []);
+      setArticles(Array.isArray(articlesRes.data?.posts) ? articlesRes.data.posts : []);
+      setCourses(Array.isArray(coursesRes.data?.courses) ? coursesRes.data.courses : []);
     }).catch(console.error);
   }, []);
 
-  useEffect(() => {
-    if (banners.length <= 1) return;
-    const timer = setInterval(() => {
-      setCurrentBanner(prev => (prev + 1) % banners.length);
-    }, 5000);
-    return () => clearInterval(timer);
-  }, [banners.length]);
-
-  const difficultyMap: Record<string, string> = { beginner: '入门', intermediate: '进阶', advanced: '高级' };
-  const coverGradients = [
-    'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-    'linear-gradient(135deg, #f093fb 0%, #f5576c 100%)',
-    'linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)',
-    'linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)',
-    'linear-gradient(135deg, #fa709a 0%, #fee140 100%)',
-    'linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%)',
-  ];
-
   return (
     <div className="home">
-      {/* Banner */}
-      <section className="banner-section">
-        <div className="banner-carousel">
-          {banners.map((banner, index) => (
-            <div key={banner.id} className={`banner-slide ${index === currentBanner ? 'active' : ''}`} style={{ background: banner.bg_gradient }}>
-              <div className="container banner-content">
-                <h1 className="banner-title">{banner.title}</h1>
-                <p className="banner-subtitle">{banner.subtitle}</p>
-                {banner.link_url && (
-                  <Link to={banner.link_url} className="btn btn-primary btn-lg banner-cta">
-                    {banner.link_text || '了解更多'} →
-                  </Link>
-                )}
-              </div>
-              <div className="banner-decoration"></div>
+      <section className="section academy-section">
+        <div className="container">
+          <div className="section-header">
+            <div className="section-title-group">
+              <h2>学堂分类</h2>
+              <p className="section-subtitle">按主题系统学习，选一个学堂开始</p>
             </div>
-          ))}
-          {banners.length === 0 && (
-            <div className="banner-slide active" style={{ background: 'linear-gradient(135deg, #0f0c29, #302b63, #24243e)' }}>
-              <div className="container banner-content">
-                <h1 className="banner-title">从零开始，系统学习股票投资</h1>
-                <p className="banner-subtitle">专业课程体系 · 实战经验分享 · 互动成长社区</p>
-                <Link to="/courses" className="btn btn-primary btn-lg banner-cta">开始学习 →</Link>
-              </div>
-              <div className="banner-decoration"></div>
-            </div>
-          )}
-        </div>
-        {banners.length > 1 && (
-          <div className="banner-dots">
-            {banners.map((_, i) => (
-              <button key={i} className={`banner-dot ${i === currentBanner ? 'active' : ''}`} onClick={() => setCurrentBanner(i)} />
+            <Link to="/courses" className="btn btn-outline btn-sm">全部课程 →</Link>
+          </div>
+          <div className="academy-grid">
+            {categories.map((cat) => (
+              <Link to={`/courses?category=${cat.id}`} key={cat.id} className="academy-card">
+                <span className="academy-icon">{cat.icon || '📘'}</span>
+                <div className="academy-body">
+                  <h3>{cat.name}</h3>
+                  <p>{cat.description}</p>
+                  <div className="academy-meta">
+                    <span className={`academy-level academy-level-${cat.difficulty}`}>
+                      {difficultyMap[cat.difficulty] || '入门'}
+                    </span>
+                    <span className="academy-count">{cat.course_count || 0} 门课程</span>
+                  </div>
+                </div>
+                <span className="academy-arrow">→</span>
+              </Link>
             ))}
           </div>
-        )}
+        </div>
       </section>
 
-      {/* Quick Stats */}
-      <section className="quick-stats">
+      <section className="section">
         <div className="container">
-          <div className="stats-row">
-            <div className="stat-card-mini">
-              <span className="stat-card-mini-icon">📚</span>
-              <div><span className="stat-card-mini-value">{courses.length}+</span><span className="stat-card-mini-label">精品课程</span></div>
+          <div className="section-header">
+            <div className="section-title-group">
+              <h2>推荐文章</h2>
+              <p className="section-subtitle">精选投资思考与实战分享</p>
             </div>
-            <div className="stat-card-mini">
-              <span className="stat-card-mini-icon">👥</span>
-              <div><span className="stat-card-mini-value">{leaderboard.length * 100}+</span><span className="stat-card-mini-label">活跃学员</span></div>
-            </div>
-            <div className="stat-card-mini">
-              <span className="stat-card-mini-icon">💬</span>
-              <div><span className="stat-card-mini-value">{posts.length * 50}+</span><span className="stat-card-mini-label">经验帖子</span></div>
-            </div>
-            <div className="stat-card-mini">
-              <span className="stat-card-mini-icon">🏆</span>
-              <div><span className="stat-card-mini-value">5</span><span className="stat-card-mini-label">成长等级</span></div>
-            </div>
+            <Link to="/courses?type=article" className="btn btn-outline btn-sm">查看全部 →</Link>
+          </div>
+          <div className="article-grid">
+            {articles.map((article) => (
+              <Link to={`/posts/${article.id}`} key={article.id} className="article-card">
+                <span className="article-tag">{article.academy_icon} {article.academy_name || '文章'}</span>
+                <h3>{article.title}</h3>
+                <p>{articleExcerpt(article.content)}</p>
+                <div className="article-meta">
+                  <span>{article.nickname}</span>
+                  <span>👁 {article.view_count || 0}</span>
+                  <span>👍 {article.like_count || 0}</span>
+                </div>
+              </Link>
+            ))}
+            {articles.length === 0 && <div className="empty"><p>暂无文章</p></div>}
           </div>
         </div>
       </section>
 
-      {/* Courses */}
       <section className="section">
         <div className="container">
           <div className="section-header">
@@ -134,60 +121,6 @@ export default function Home() {
                 </div>
               </Link>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Community & Leaderboard */}
-      <section className="section section-alt">
-        <div className="container home-grid">
-          <div className="home-posts">
-            <div className="section-header">
-              <div className="section-title-group">
-                <h2>热门讨论</h2>
-                <p className="section-subtitle">和万千股民交流分享</p>
-              </div>
-              <Link to="/community" className="btn btn-outline btn-sm">查看全部 →</Link>
-            </div>
-            <div className="post-list-home">
-              {posts.map((post, idx) => (
-                <Link to={`/posts/${post.id}`} key={post.id} className="post-item-home">
-                  <span className="post-item-index">{idx + 1}</span>
-                  <div className="post-item-content">
-                    <h4>{post.title}</h4>
-                    <div className="post-item-meta">
-                      <span className="post-item-author">{post.nickname}</span>
-                      <span>👍 {post.like_count}</span>
-                      <span>💬 {post.comment_count}</span>
-                    </div>
-                  </div>
-                  <span className="post-item-arrow">›</span>
-                </Link>
-              ))}
-              {posts.length === 0 && <div className="empty"><p>暂无帖子</p></div>}
-            </div>
-          </div>
-          <div className="home-leaderboard">
-            <div className="section-header">
-              <div className="section-title-group">
-                <h2>积分排行</h2>
-              </div>
-              <Link to="/leaderboard" className="btn btn-ghost btn-sm">更多 →</Link>
-            </div>
-            <div className="leaderboard-list">
-              {leaderboard.map((user, index) => (
-                <div key={user.id} className="leaderboard-item">
-                  <span className={`rank rank-${index + 1}`}>
-                    {index < 3 ? ['🥇','🥈','🥉'][index] : index + 1}
-                  </span>
-                  <span className="leaderboard-avatar">{user.nickname[0]}</span>
-                  <div className="leaderboard-info">
-                    <span className="leaderboard-name">{user.nickname}</span>
-                    <span className="leaderboard-points">{user.total_points} 积分</span>
-                  </div>
-                </div>
-              ))}
-            </div>
           </div>
         </div>
       </section>

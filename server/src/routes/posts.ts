@@ -9,14 +9,21 @@ const router = Router();
 // 获取帖子列表
 router.get('/', (req: AuthRequest, res: Response) => {
   try {
-    const { category, sort = 'latest', page = '1', limit = '20', search } = req.query;
+    const { category, category_id, difficulty, sort = 'latest', page = '1', limit = '20', search } = req.query;
     
     let where = "WHERE p.status = 'published'";
     const params: any[] = [];
 
-    if (category && category !== 'all') {
+    if (category_id) {
+      where += " AND p.category_id = ?";
+      params.push(category_id);
+    } else if (category && category !== 'all') {
       where += " AND p.category = ?";
       params.push(category);
+    }
+    if (difficulty) {
+      where += " AND p.category_id IN (SELECT id FROM categories WHERE difficulty = ?)";
+      params.push(difficulty);
     }
     if (search) {
       where += " AND (p.title LIKE ? OR p.content LIKE ?)";
@@ -40,9 +47,10 @@ router.get('/', (req: AuthRequest, res: Response) => {
     const total: any = db.prepare(`SELECT COUNT(*) as count FROM posts p ${where}`).get(...params);
 
     const posts = db.prepare(`
-      SELECT p.*, u.nickname, u.avatar, u.level
+      SELECT p.*, u.nickname, u.avatar, u.level, cat.name as academy_name, cat.icon as academy_icon
       FROM posts p
       JOIN users u ON p.user_id = u.id
+      LEFT JOIN categories cat ON p.category_id = cat.id
       ${where}
       ${orderBy}
       LIMIT ? OFFSET ?

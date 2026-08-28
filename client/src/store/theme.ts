@@ -28,6 +28,15 @@ export const useThemeStore = create<ThemeState>()(
   )
 );
 
-// 初始化时设置主题
-const savedTheme = JSON.parse(localStorage.getItem('theme-storage') || '{}')?.state?.theme || 'cyberpunk';
-document.documentElement.setAttribute('data-theme', savedTheme);
+function readSavedTheme(): ThemeName {
+  try {
+    const raw = localStorage.getItem('theme-storage');
+    const parsed = raw ? JSON.parse(raw) : {};
+    const theme = parsed?.state?.theme as ThemeName | undefined;
+    return theme && theme in themes ? theme : 'cyberpunk';
+  } catch {
+    return 'cyberpunk';
+  }
+}
+
+document.documentElement.setAttribute('data-theme', readSavedTheme());
